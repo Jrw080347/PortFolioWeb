@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirawat Boonsaard · Developer</title>
 <meta name="description" content="Jirawat Boonsaard, IT student at Maejo University and mobile developer intern (Flutter & Dart), building full-stack web apps with Java, Spring Boot, Next.js and MySQL.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- link preview card (LINE, Facebook, LinkedIn, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jirawat Boonsaard">
+<meta property="og:url" content="https://portfolioweb-ruddy.vercel.app/">
+<meta property="og:title" content="Jirawat Boonsaard · Java & Flutter Developer">
+<meta property="og:description" content="IT student at Maejo University and mobile developer intern. Java, Spring Boot, Next.js, MySQL and Flutter. Build the mecha, try the project demos.">
+<meta property="og:image" content="https://portfolioweb-ruddy.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel-art card: Jirawat Boonsaard, Java, Spring Boot and Flutter developer, with a pixel character holding a phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jirawat Boonsaard · Java & Flutter Developer">
+<meta name="twitter:description" content="IT student at Maejo University and mobile developer intern. Java, Spring Boot, Next.js, MySQL and Flutter.">
+<meta name="twitter:image" content="https://portfolioweb-ruddy.vercel.app/og.png">
 <script>
   /* show the loading screen only when JS runs; failsafe so it can never get stuck */
   document.documentElement.classList.add("loading");
@@ -512,6 +529,7 @@ html.loading .loader{display:flex}
 .rv.in{opacity:1;animation:open .32s steps(6) backwards}
 @keyframes open{from{clip-path:inset(48% 0 48% 0)}to{clip-path:inset(0 0 0 0)}}
 /* headings drop in letter by letter */
+.drop .wd{display:inline-block;white-space:nowrap}
 .drop .ch{display:inline-block;opacity:0}
 .drop.in .ch{animation:fall .3s steps(3) both;animation-delay:calc(var(--i)*35ms)}
 .drop .sp{display:inline-block;width:.3em}
@@ -992,6 +1010,7 @@ html.loading .loader{display:flex}
           <li><small data-i18n="w1">Email</small><a href="mailto:Jboonsaard2@gmail.com">Jboonsaard2@gmail.com</a><button class="copy" type="button" id="copy" data-i18n="copy">Copy</button></li>
           <li><small data-i18n="w2">Phone</small><a href="tel:+66809454453">080-945-4453</a><span></span></li>
           <li><small>GitHub</small><a href="https://github.com/Jrw080347" rel="noopener">github.com/Jrw080347</a><span></span></li>
+          <li><small>Facebook</small><a href="https://www.facebook.com/jack.jirawat.568656" rel="noopener">facebook.com/jack.jirawat.568656</a><span></span></li>
           <li><small data-i18n="w4">Base</small><span data-i18n="v4">Chiang Mai, Thailand</span><span></span></li>
         </ul>
         <div class="ref">
@@ -1452,8 +1471,16 @@ const tr=k=>(lang==="th"?TH:CAPEN)[k];
 function splitDrop(el){
   const text=el.dataset.full && el.dataset.lang===lang ? el.dataset.full : el.textContent;
   el.dataset.full=text; el.dataset.lang=lang; el.setAttribute("aria-label",text);
-  const seg = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter(lang,{granularity:"grapheme"}).segment(text)].map(s=>s.segment) : [...text];
-  el.innerHTML=seg.map((c,i)=>c===" "?`<span class="sp" aria-hidden="true"> </span>`:`<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
+  /* letters stay inside an unbreakable word box, so lines only wrap between words (Thai words come from the word segmenter) */
+  const hasSeg=window.Intl && Intl.Segmenter;
+  const words=hasSeg?[...new Intl.Segmenter(lang,{granularity:"word"}).segment(text)].map(s=>s.segment):text.split(/(\s+)/);
+  const graph=w=>hasSeg?[...new Intl.Segmenter(lang,{granularity:"grapheme"}).segment(w)].map(s=>s.segment):[...w];
+  let i=0;
+  el.innerHTML=words.map(w=>{
+    if(!w) return "";
+    if(/^\s+$/.test(w)) return `<span class="sp" aria-hidden="true"> </span>`;
+    return `<span class="wd" aria-hidden="true">${graph(w).map(c=>`<span class="ch" style="--i:${i++}">${c}</span>`).join("")}</span>`;
+  }).join("");
 }
 const heads=[...document.querySelectorAll(".shead h2, .dialog h2")];
 heads.forEach(h=>{h.classList.add("drop"); splitDrop(h);});

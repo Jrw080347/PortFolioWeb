@@ -15,7 +15,7 @@ A pixel-game style portfolio for **Jirawat Boonsaard**, an IT student at Maejo U
 | Build scene | Scroll to assemble a phone pixel by pixel, then see a sample Robot Framework test run |
 | Status | About me, motto and a character sheet |
 | Inventory | Click a skill to see where it was used. Arrow keys work too |
-| Hangar | Snap five skill parts onto the JRW-01 mecha to open the gate, then launch it |
+| Hangar | Snap five skill parts onto the JRW-01 mecha to power it up, then launch it |
 | Quest log | Try clickable demos of the School Homework Monitoring System and the Movie Review Web Platform |
 | Save points | Education and internship timeline |
 | Contact | Email, phone, GitHub, Facebook and a downloadable CV |
@@ -38,13 +38,14 @@ The demos on the page are front-end mock-ups with made-up sample data. They are 
 
 - A single `index.html` with plain HTML, CSS and JavaScript. No framework and no build step
 - Pixel art (the character, the JRW-01 mecha, the phone scene) is drawn in code as SVG
-- Fonts: [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) and [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) from Google Fonts
+- Fonts: [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) and [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) from Google Fonts. Large Thai headings use [Silver](https://poppyworks.itch.io/silver) by Poppy Works (CC BY 4.0); Thai body text stays in Chakra Petch for readability. Silver is subset to the Thai block in `fonts/silver-thai.woff`, with tone marks lifted above upper vowels
 - Colour theme: flame orange `#FF5500`, jet black `#0D0D0D` and white
 
 ```
 .
 ├── index.html               # the whole site
 ├── cv/                      # downloadable CV (PDF)
+├── fonts/                   # Thai subset of the Silver pixel font
 ├── favicon.svg              # browser tab icon
 ├── apple-touch-icon.png     # iPhone home-screen icon
 └── og.png                   # link preview card (1200 × 630)
